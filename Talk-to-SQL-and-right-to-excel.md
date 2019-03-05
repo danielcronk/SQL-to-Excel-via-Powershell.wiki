@@ -1,0 +1,8 @@
+I based the SQL query part of my code on [this article by Iris Classon](http://irisclasson.com/2013/10/16/how-do-i-query-a-sql-server-db-using-powershell-and-how-do-i-filter-format-and-output-to-a-file-stupid-question-251-255/).
+and the Excel writing part of my code on [this article](https://learn-powershell.net/2012/12/20/powershell-and-excel-adding-some-formatting-to-your-report/).
+
+This is where I started a Do...While loop.
+First I created an input request. Since the RFID reader I have inputs characters just like a keyboard, this was pretty simple. The most important part of this section is the query. Assign to a variable your query with any necessary inputs. 
+The next few lines are just creating objects. You can name these objects and variables anything you like but I won't go over them because they don't change. 
+
+I created an array that gets the first element in each column. (each of my query will only return one row because each badgeID is unique). Two embedded for loops loop through this row of data and print to the appropriate cells in the excel sheet configured earlier. You can set which row and column where the program will start the writing. Before the loops ends, I adjusted the column widths again, just in case the new information is longer. `$usedRange = $ws1.UsedRange` `$usedRange.EntireColumn.AutoFit() | Out-Null`. Create an appropriate condition for the while loop and then close the connection with `$connection.Close()` (where $connection is the name of the connection you defined earlier).
